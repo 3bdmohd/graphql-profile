@@ -123,11 +123,29 @@ button:hover {
 
 /* Information cards */
 
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.info-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.info-card h3 {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
 .info-card p {
-    color: #4b83b5;
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 0;
+    font-size: 24px;
+    font-weight: bold;
 }
 
 
@@ -137,79 +155,27 @@ button:hover {
     margin-bottom: 20px;
 }
 
-.info-card h3,
-.graph-card h3 {
-    color: #263445;
-    margin-top: 0;
-    margin-bottom: 14px;
-}
-
-/* Profile information cards */
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-    width: 100%;
-}
-
-.info-card {
-    background: #ffffff;
-    border: 1px solid #dce3eb;
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
-}
-
-/* Graph layout */
 .graph-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px;
-    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
 }
 
 .graph-card {
-    background: #ffffff;
-    border: 1px solid #dce3eb;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-    box-sizing: border-box;
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.graph-card h3 {
+    margin-bottom: 20px;
 }
 
 .graph-card svg {
-    display: block;
     width: 100%;
     height: auto;
-    max-width: 100%;
-}
-
-/* Space between profile information and statistics */
-.statistics {
-    margin-top: 45px;
-    margin-bottom: 25px;
-}
-
-/* Space below the statistics heading */
-.statistics > h2 {
-    margin-bottom: 25px;
-}
-
-/* Smaller screens */
-@media (max-width: 900px) {
-    .info-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .graph-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 500px) {
-    .info-grid {
-        grid-template-columns: 1fr;
-    }
+    min-height: 200px;
 }
 
 

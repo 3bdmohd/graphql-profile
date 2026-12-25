@@ -59,10 +59,6 @@
 
         <!-- Profile information -->
         <section class="info-grid">
-            <div class="info-card">
-                <h3>User ID</h3>
-                <p id="userIdValue">-</p>
-            </div>
 
             <div class="info-card">
                 <h3>Username</h3>
@@ -76,12 +72,12 @@
 
             <div class="info-card">
                 <h3>Audit Ratio</h3>
-                <p id="auditRatioValue">-</p>
+                <p id="auditValue">-</p>
             </div>
+
         </section>
 
 
-        <!-- Statistics and graphs -->
         <!-- Statistics and graphs -->
         <section class="statistics">
             <h2>Statistics</h2>
@@ -101,16 +97,16 @@
                     </svg>
                 </div>
 
-                <!-- Skills Progress Graph -->
+                <!-- Audit Ratio Graph -->
                 <div class="graph-card">
-                    <h3>Skills Progress</h3>
+                    <h3>Audit Ratio</h3>
 
-                    <svg id="skillGraph"
-                        viewBox="0 0 500 500"
+                    <svg id="projectGraph"
+                        viewBox="0 0 500 250"
                         role="img"
-                        aria-label="Progress levels for the user's skills"
+                        aria-label="Donut chart showing the proportion of audits done and received"
                         width="500"
-                        height="500">
+                        height="250">
                     </svg>
                 </div>
 
