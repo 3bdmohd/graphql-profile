@@ -35,3 +35,7 @@ The project uses the Reboot01 GraphQL endpoint:
 
 ## Running the Project
 Open the project using a local development server, then access it through your browser. Log in using your Reboot01 username or email and password.
+
+or just visit this link https://3bdmohd.github.io/graphql-profile/
+
+as its already published by GITHUB Pages.
