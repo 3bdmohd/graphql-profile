@@ -1,4 +1,3 @@
-
 // Get the current JWT.
 export function getJWT() {
     return sessionStorage.getItem("JWT");
