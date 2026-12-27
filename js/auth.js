@@ -1,6 +1,6 @@
 // Get the current JWT.
 export function getJWT() {
-    return sessionStorage.getItem("JWT");
+    return localStorage.getItem("JWT");
 }
 
 // Log in using the user's credentials.
@@ -60,12 +60,12 @@ export async function login(username, password) {
         throw new Error("Login succeeded but no valid access token was received.");
     }
 
-    sessionStorage.setItem("JWT", JWT);
+    localStorage.setItem("JWT", JWT);
 
     return JWT;
 }
 
 // Log out by clearing the JWT.
 export function logout() {
-    sessionStorage.removeItem("JWT");
+    localStorage.removeItem("JWT");
 }
