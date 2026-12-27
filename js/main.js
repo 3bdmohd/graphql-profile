@@ -1,3 +1,4 @@
+
 import { login, logout, getJWT } from "./auth.js";
 import { insertUserInfo } from "./profile.js";
 
@@ -73,37 +74,43 @@ logoutButton.addEventListener("click", () => {
 
 
 // Check whether the user is already logged in.
+
 async function checkLogin() {
 
     const JWT = getJWT();
 
+    console.log("Saved JWT exists:", !!JWT);
+
     if (!JWT) {
+        console.log("No saved session found.");
         return;
     }
 
     try {
 
-        // Retrieve the user's profile.
+        console.log("Loading profile...");
+
         await insertUserInfo();
 
-        // Show the profile after loading succeeds.
+        console.log("Profile loaded successfully.");
+
         loginPanel.hidden = true;
         profilePanel.hidden = false;
 
     } catch (error) {
 
-        // Remove an invalid or expired session.
-        logout();
+        console.error("Session restoration failed:", error);
 
+        // Temporarily do not delete the JWT.
         profilePanel.hidden = true;
         loginPanel.hidden = false;
 
-        messageEl.textContent =
-            error.message || "Your session has expired. Please log in again.";
-
-        console.error("Session restoration error:", error);
+        messageEl.textContent = error.message;
     }
 }
+
+checkLogin();
+
 
 // Run the session check when the page loads.
 checkLogin();
