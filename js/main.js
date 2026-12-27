@@ -1,4 +1,3 @@
-
 import { login, logout, getJWT } from "./auth.js";
 import { insertUserInfo } from "./profile.js";
 
