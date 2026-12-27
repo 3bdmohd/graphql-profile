@@ -1,9 +1,7 @@
 
-let JWT = null;
-
-// Return the current JWT.
+// Get the current JWT.
 export function getJWT() {
-    return JWT;
+    return sessionStorage.getItem("JWT");
 }
 
 // Log in using the user's credentials.
@@ -51,6 +49,8 @@ export async function login(username, password) {
 
     const responseText = await response.text();
 
+    let JWT;
+
     try {
         JWT = JSON.parse(responseText);
     } catch {
@@ -58,14 +58,15 @@ export async function login(username, password) {
     }
 
     if (typeof JWT !== "string" || JWT.length === 0) {
-        JWT = null;
         throw new Error("Login succeeded but no valid access token was received.");
     }
+
+    sessionStorage.setItem("JWT", JWT);
 
     return JWT;
 }
 
-// Log out by clearing the current JWT.
+// Log out by clearing the JWT.
 export function logout() {
-    JWT = null;
+    sessionStorage.removeItem("JWT");
 }

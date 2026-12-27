@@ -1,4 +1,5 @@
-import { login, logout } from "./auth.js";
+
+import { login, logout, getJWT } from "./auth.js";
 import { insertUserInfo } from "./profile.js";
 
 const loginForm = document.getElementById("loginForm");
@@ -70,3 +71,40 @@ logoutButton.addEventListener("click", () => {
     document.getElementById("password").value = "";
     messageEl.textContent = "";
 });
+
+
+// Check whether the user is already logged in.
+async function checkLogin() {
+
+    const JWT = getJWT();
+
+    if (!JWT) {
+        return;
+    }
+
+    try {
+
+        // Retrieve the user's profile.
+        await insertUserInfo();
+
+        // Show the profile after loading succeeds.
+        loginPanel.hidden = true;
+        profilePanel.hidden = false;
+
+    } catch (error) {
+
+        // Remove an invalid or expired session.
+        logout();
+
+        profilePanel.hidden = true;
+        loginPanel.hidden = false;
+
+        messageEl.textContent =
+            error.message || "Your session has expired. Please log in again.";
+
+        console.error("Session restoration error:", error);
+    }
+}
+
+// Run the session check when the page loads.
+checkLogin();
