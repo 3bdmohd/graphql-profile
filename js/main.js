@@ -1,4 +1,3 @@
-
 import { login, logout, getJWT } from "./auth.js";
 import { insertUserInfo } from "./profile.js";
 
@@ -74,34 +73,24 @@ logoutButton.addEventListener("click", () => {
 
 
 // Check whether the user is already logged in.
-
 async function checkLogin() {
 
-    const JWT = getJWT();
-
-    console.log("Saved JWT exists:", !!JWT);
-
-    if (!JWT) {
-        console.log("No saved session found.");
+    if (!getJWT()) {
         return;
     }
 
+    // Show the dashboard right away, while the data loads.
+    loginPanel.hidden = true;
+    profilePanel.hidden = false;
+
     try {
 
-        console.log("Loading profile...");
-
         await insertUserInfo();
-
-        console.log("Profile loaded successfully.");
-
-        loginPanel.hidden = true;
-        profilePanel.hidden = false;
 
     } catch (error) {
 
         console.error("Session restoration failed:", error);
 
-        // Temporarily do not delete the JWT.
         profilePanel.hidden = true;
         loginPanel.hidden = false;
 
@@ -109,8 +98,6 @@ async function checkLogin() {
     }
 }
 
-checkLogin();
 
-
-// Run the session check when the page loads.
+// Run the session check once when the page loads.
 checkLogin();
