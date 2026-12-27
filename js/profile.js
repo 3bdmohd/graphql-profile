@@ -143,7 +143,7 @@ export async function insertUserInfo() {
     // Display username.
     document.getElementById("profileLogin").textContent = username;
     document.getElementById("usernameValue").textContent = username;
-    document.getElementById("auditRatioValue").textContent = Number(user.auditRatio).toFixed(2);
+    document.getElementById("auditRatioValue").textContent = Number(user.auditRatio).toFixed(1);
 
     // Calculate and display total XP.
     const totalXp = transactions.reduce((sum, obj) => {
