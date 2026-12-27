@@ -91,10 +91,18 @@ async function checkLogin() {
 
         console.error("Session restoration failed:", error);
 
-        profilePanel.hidden = true;
-        loginPanel.hidden = false;
+        // Only an expired session goes back to the login page.
+        if (error.message.includes("session has expired")) {
+            logout();
+            profilePanel.hidden = true;
+            loginPanel.hidden = false;
+            messageEl.textContent = error.message;
+            return;
+        }
 
-        messageEl.textContent = error.message;
+        // Otherwise stay on the profile and show what went wrong.
+        document.querySelector(".welcome-section p").textContent =
+            error.message;
     }
 }
 
